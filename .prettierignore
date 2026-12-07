@@ -1,7 +1,0 @@
-dist
-node_modules
-assets-src
-public
-index.html
-src/data/galleryBlur.ts
-scripts/generate-seo-files.mjs
