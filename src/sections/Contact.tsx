@@ -464,7 +464,7 @@ export function Contact() {
                       <button
                         type="submit"
                         disabled={status === 'sending'}
-                        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-[#04201d] transition-all duration-300 hover:bg-[#6be4d4] hover:shadow-[0_0_40px_-8px_rgba(79,216,198,0.7)] disabled:cursor-wait disabled:opacity-70"
+                        className="sheen inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-[#04201d] transition-all duration-300 hover:bg-[#6be4d4] hover:shadow-[0_0_40px_-8px_rgba(79,216,198,0.7)] disabled:cursor-wait disabled:opacity-70"
                       >
                         {status === 'sending' ? (
                           <>

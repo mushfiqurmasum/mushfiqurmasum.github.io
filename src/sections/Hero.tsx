@@ -7,6 +7,54 @@ import { SocialLinks } from '../components/SocialLinks'
 import { Typewriter } from '../components/Typewriter'
 
 /**
+ * Letters rise into place one by one behind a mask. Reduced motion gets the
+ * plain text immediately.
+ */
+function LetterRise({ text, delay }: { text: string; delay: number }) {
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <span className="block overflow-hidden pb-[0.06em]">
+      {reduceMotion ? (
+        <span className="block">{text}</span>
+      ) : (
+        text.split('').map((char, index) => (
+          <motion.span
+            key={`${char}-${index}`}
+            aria-hidden="true"
+            className="inline-block"
+            initial={{ y: '115%' }}
+            animate={{ y: '0%' }}
+            transition={{ duration: 0.75, delay: delay + index * 0.035, ease: EASE_OUT }}
+          >
+            {char}
+          </motion.span>
+        ))
+      )}
+      <span className="sr-only">{text}</span>
+    </span>
+  )
+}
+
+/** A whole line sliding up from behind a mask — used where per-letter splits would break the gradient. */
+function MaskRise({ children, delay, className }: { children: React.ReactNode; delay: number; className?: string }) {
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <span className="block overflow-hidden pb-[0.06em]">
+      <motion.span
+        className={className}
+        initial={{ y: reduceMotion ? '0%' : '115%' }}
+        animate={{ y: '0%' }}
+        transition={{ duration: 0.85, delay, ease: EASE_OUT }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  )
+}
+
+/**
  * Full-screen hero: name, tagline, cycling roles, calls to action, social
  * links and the portrait. Subtle pointer parallax and scroll parallax are
  * disabled when the user prefers reduced motion.
@@ -55,8 +103,10 @@ export function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <motion.div
           style={reduceMotion ? undefined : { x: glowX, y: glowY }}
-          className="absolute top-1/2 right-[-10%] h-[46rem] w-[46rem] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(79,216,198,0.16),rgba(79,216,198,0.04)_55%,transparent)] blur-2xl"
-        />
+          className="absolute top-1/2 right-[-10%] h-[46rem] w-[46rem] -translate-y-1/2"
+        >
+          <div className="breathe h-full w-full rounded-full bg-[radial-gradient(closest-side,rgba(79,216,198,0.16),rgba(79,216,198,0.04)_55%,transparent)] blur-2xl" />
+        </motion.div>
         <div className="absolute -top-48 left-[-12%] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgba(120,140,255,0.08),transparent)] blur-3xl" />
         <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink-950 to-transparent" />
         {/* Viewfinder corner marks */}
@@ -80,15 +130,15 @@ export function Hero() {
             </span>
           </motion.div>
 
-          <motion.h1
-            {...rise(0.15)}
-            className="mt-6 text-[clamp(2.9rem,9vw,6.25rem)] leading-[0.95] font-medium tracking-[-0.035em] text-paper"
-          >
-            <span className="block">{SITE.nameParts[0]}</span>
-            <span className="block bg-gradient-to-r from-paper via-paper to-accent bg-clip-text text-transparent">
+          <h1 className="mt-6 text-[clamp(2.9rem,9vw,6.25rem)] leading-[0.95] font-medium tracking-[-0.035em] text-paper">
+            <LetterRise text={SITE.nameParts[0]} delay={0.15} />
+            <MaskRise
+              delay={0.28}
+              className="block bg-gradient-to-r from-paper via-paper to-accent bg-clip-text text-transparent"
+            >
               {SITE.nameParts[1]}
-            </span>
-          </motion.h1>
+            </MaskRise>
+          </h1>
 
           <motion.p
             {...rise(0.28)}
@@ -108,7 +158,7 @@ export function Hero() {
           <motion.div {...rise(0.48)} className="mt-8 flex flex-wrap items-center gap-3.5">
             <a
               href="#photography"
-              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-[#04201d] transition-all duration-300 hover:bg-[#6be4d4] hover:shadow-[0_0_40px_-8px_rgba(79,216,198,0.7)]"
+              className="sheen group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-[#04201d] transition-all duration-300 hover:bg-[#6be4d4] hover:shadow-[0_0_40px_-8px_rgba(79,216,198,0.7)]"
             >
               View Photography
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -185,25 +235,29 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Floating chips */}
+            {/* Floating chips — entrance on the outer wrapper, idle bob on the inner card */}
             <motion.div
               initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.75, ease: EASE_OUT }}
-              className="glass absolute -top-4 -right-3 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:flex lg:-right-6"
+              className="absolute -top-4 -right-3 hidden sm:block lg:-right-6"
             >
-              <Stethoscope className="h-4 w-4 text-accent" />
-              <span className="text-xs text-paper">MBBS · 2021–2026</span>
+              <div className="float glass flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5">
+                <Stethoscope className="h-4 w-4 text-accent" />
+                <span className="text-xs text-paper">MBBS · 2021–2026</span>
+              </div>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.9, ease: EASE_OUT }}
-              className="glass absolute -bottom-5 -left-3 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:flex lg:-left-6"
+              className="absolute -bottom-5 -left-3 hidden sm:block lg:-left-6"
             >
-              <Camera className="h-4 w-4 text-accent" />
-              <span className="text-xs text-paper">Behind the lens since {SITE.photographySince}</span>
+              <div className="float-late glass flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5">
+                <Camera className="h-4 w-4 text-accent" />
+                <span className="text-xs text-paper">Behind the lens since {SITE.photographySince}</span>
+              </div>
             </motion.div>
           </motion.div>
         </motion.div>
