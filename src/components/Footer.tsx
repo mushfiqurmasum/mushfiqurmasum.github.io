@@ -1,5 +1,5 @@
 import { ArrowUp } from 'lucide-react'
-import { useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { SITE } from '../data/site'
 import { SocialLinks } from './SocialLinks'
 import { currentYear } from '../lib/utils'
@@ -14,7 +14,13 @@ export function Footer() {
 
   return (
     <footer className="border-t border-white/[0.06] bg-ink-950">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
+      <motion.div
+        initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between"
+      >
         <div>
           <a
             href="#home"
@@ -34,12 +40,12 @@ export function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-accent/40 bg-accent/10 text-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:text-[#04201d]"
+            className="group flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-accent/40 bg-accent/10 text-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:text-[#04201d]"
           >
-            <ArrowUp className="h-4 w-4" />
+            <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
           </button>
         </div>
-      </div>
+      </motion.div>
     </footer>
   )
 }

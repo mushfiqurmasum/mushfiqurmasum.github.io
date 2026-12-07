@@ -15,9 +15,10 @@ function SkillCard({ group, index }: { group: SkillGroup; index: number }) {
     <motion.article
       initial={{ opacity: 0, y: reduceMotion ? 0 : 26 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={reduceMotion ? undefined : { y: -6, transition: { duration: 0.35, ease: EASE_OUT } }}
       viewport={{ once: true, margin: '-70px' }}
       transition={{ duration: 0.7, delay: 0.08 * index, ease: EASE_OUT }}
-      className="glass group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-colors duration-300 hover:border-accent/35 sm:p-7"
+      className="glass group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-colors duration-300 hover:border-accent/35 hover:shadow-[0_24px_60px_-32px_rgba(0,0,0,0.9)] sm:p-7"
     >
       <div
         aria-hidden="true"
@@ -30,7 +31,7 @@ function SkillCard({ group, index }: { group: SkillGroup; index: number }) {
           <p className="mt-1 text-sm text-muted">{group.caption}</p>
         </div>
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-accent/25 bg-accent/10 text-accent">
-          <Icon className="h-5 w-5" />
+          <Icon className="h-5 w-5 transition-transform duration-500 ease-out group-hover:-rotate-6 group-hover:scale-110" />
         </span>
       </header>
 

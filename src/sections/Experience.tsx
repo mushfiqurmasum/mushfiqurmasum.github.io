@@ -54,14 +54,22 @@ function Timeline({ title, icon: Icon, entries }: TimelineProps) {
                   entry.current ? 'border-accent' : 'border-white/25 group-hover:border-accent',
                 )}
               >
-                {entry.current ? <span className="h-1.5 w-1.5 rounded-full bg-accent" /> : null}
+                {entry.current ? (
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                  </span>
+                ) : null}
               </span>
 
               <div className="flex flex-wrap items-center gap-2">
                 <p className="font-mono text-xs tracking-[0.12em] text-faint uppercase">{entry.period}</p>
                 {entry.current ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-accent uppercase">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                    </span>
                     Current
                   </span>
                 ) : null}

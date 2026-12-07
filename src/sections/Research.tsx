@@ -125,7 +125,7 @@ function FeaturedProject({ project }: { project: ResearchProject }) {
                   href={project.link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-[#04201d] transition-all duration-300 hover:bg-[#6be4d4]"
+                  className="sheen inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-[#04201d] transition-all duration-300 hover:bg-[#6be4d4]"
                 >
                   {project.link.label}
                   <ArrowUpRight className="h-4 w-4" />

@@ -28,7 +28,7 @@ export function About() {
                 height={900}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.06]"
               />
             </div>
             {/* Thin orbit ring */}
@@ -36,9 +36,14 @@ export function About() {
               aria-hidden="true"
               className="pointer-events-none absolute -inset-3 rounded-full border border-accent/20"
             />
+            {/* Dashed orbit rings drift in opposite directions. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-6 hidden rounded-full border border-dashed border-white/[0.07] sm:block"
+              className="spin-slow pointer-events-none absolute -inset-6 hidden rounded-full border border-dashed border-white/[0.07] sm:block"
+            />
+            <div
+              aria-hidden="true"
+              className="spin-slow-rev pointer-events-none absolute -inset-9 hidden rounded-full border border-dotted border-accent/15 sm:block"
             />
           </div>
         </Reveal>
@@ -68,7 +73,7 @@ export function About() {
                 return (
                   <div
                     key={fact.label}
-                    className="glass flex items-start gap-3.5 rounded-2xl px-4 py-3.5 transition-colors duration-300 hover:border-accent/40"
+                    className="glass flex items-start gap-3.5 rounded-2xl px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_12px_32px_-16px_rgba(79,216,198,0.35)]"
                   >
                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
                       <Icon className="h-4 w-4" />

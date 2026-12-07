@@ -172,6 +172,77 @@
   animation: caret-blink 1.05s steps(1) infinite;
 }
 
+/* Gentle idle bob for floating chips and badges. */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-late {
+  animation: float 6s ease-in-out -2.4s infinite;
+}
+
+/* Slow breathing pulse for the large ambient glows. */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.breathe {
+  animation: breathe 9s ease-in-out infinite;
+}
+
+/* Very slow rotations for decorative orbit rings. */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 46s linear infinite;
+}
+
+.spin-slow-rev {
+  animation: spin-slow 34s linear infinite reverse;
+}
+
+/* Light-sweep highlight that crosses a button on hover. */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.42) 50%, transparent 58%);
+  transform: translateX(-130%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.sheen:hover::after {
+  transform: translateX(130%);
+}
+
 @keyframes scroll-dot {
   0% {
     transform: translateY(-100%);
@@ -193,7 +264,14 @@
 /* Respect reduced motion for every purely decorative animation. */
 @media (prefers-reduced-motion: reduce) {
   .caret,
-  .scroll-dot {
+  .scroll-dot,
+  .float,
+  .float-late,
+  .breathe,
+  .spin-slow,
+  .spin-slow-rev,
+  .sheen::after,
+  .animate-ping {
     animation: none !important;
   }
 
