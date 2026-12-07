@@ -1,4 +1,5 @@
 import { MotionConfig } from 'framer-motion'
+import { Analytics } from '@vercel/analytics/react'
 import { SECTIONS } from './data/site'
 import { SECTION_REGISTRY } from './sections/registry'
 import { Navbar } from './components/Navbar'
@@ -33,6 +34,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <Analytics />
     </MotionConfig>
   )
 }
