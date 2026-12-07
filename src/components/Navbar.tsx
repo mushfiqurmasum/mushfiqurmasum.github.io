@@ -65,7 +65,7 @@ export function Navbar() {
               width={512}
               height={490}
               decoding="async"
-              className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-8"
+              className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:ml-[7px] sm:h-[25px] sm:-translate-y-[2.5px]"
             />
             <span className="hidden font-display text-sm font-medium tracking-tight text-paper sm:inline">
               {SITE.name}
